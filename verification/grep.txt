@@ -1,0 +1,3 @@
+$ grep -rnwE "sorry|axiom|native_decide|admit|ofReduceBool" --include="*.lean" . (excluding .lake)
+Challenge.lean:39:  sorry
+Challenge.lean:54:  sorry

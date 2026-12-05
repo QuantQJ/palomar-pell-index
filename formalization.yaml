@@ -1,0 +1,194 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lehmer's exponent bound for Pell solutions with smooth second coordinate, and the least prime for Pell index 8"
+  description: >-
+    Let a = (x, y) be a solution of the Pell equation x^2 - d y^2 = 1 with x > 1 and y > 0.
+    The formalization proves Lehmer's bound: if every prime factor of the second
+    coordinate of the n-th power of a is at most P, then n <= max(3, (P+1)/2). For an
+    integer k >= 1, the Pell index of k is the exponent n such that 2k+1 is the first
+    coordinate of the n-th power of the fundamental solution of x^2 - D y^2 = 1, where D
+    is the squarefree part of 4k(k+1); it is the exponent at which the pair k, k+1
+    appears in Lehmer's form of Størmer's method for consecutive smooth numbers (one Pell
+    equation for each squarefree D). The second theorem says
+    that among the k of Pell index 8 the least value of the largest prime factor of
+    k(k+1) is 97, attained at k = 9408. Its proof uses the first theorem to reduce the
+    lower bound to sixteen Pell equations and exponents up to 45, which are checked by
+    evaluation in the Lean kernel.
+  authors:
+    - "James Campbell Ross Stuart Kerr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "James Campbell Ross Stuart Kerr"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D09", "11N25", "11B83"]
+
+sources:
+  - title: "On a problem of Størmer"
+    authors:
+      - "D. H. Lehmer"
+    id: "https://doi.org/10.1215/ijm/1256067456"
+    type: "paper"
+    location: "Illinois Journal of Mathematics 8 (1964), no. 1, pp. 57-79; Lemma 5 (p. 61); M defined on p. 59; Theorem 1 (p. 62), condition (13)"
+    relationship: "formalizes"
+    note: >-
+      Source of the bound n <= max(3, (P+1)/2) for the exponent of a power of a Pell
+      solution whose second coordinate has no prime factor larger than P. Lemma 5 of the
+      paper: "If n > 3, y_n is divisible by a prime >= 2n - 1", where (x_n, y_n) is the
+      n-th power of the fundamental solution of x^2 - D y^2 = 1, D a positive nonsquare
+      integer. Theorem 1 uses it as the condition 1 <= n <= M with M = max(3, (q_t + 1)/2),
+      q_t the largest prime allowed, for the equations x^2 - 2 Delta y^2 = 1 of Lehmer's
+      procedure (Theorems 2 and 3 likewise). The header of the proof file cites Theorem 1.
+      The Lean theorem smooth_index_le is stated for every d and every solution with
+      x > 1 and y > 0. Lehmer's proof is by Lemmas 1 to 5 on the Lucas function
+      U_n = y_n / y_1 (rank of apparition; a prime factor of the factor G_n of U_n that
+      does not divide n). The Lean proof (for n >= 2 some prime p divides the second
+      coordinate of the n-th power and that of no (n/q)-th power, q a prime factor of n;
+      such a p, if it does not divide d, satisfies 2n <= p + 1) was written before the
+      paper was read and was not compared with it step by step. The paper was read on
+      2026-12-05; the volume, issue and year agree with Crossref.
+  - title: "oeis-proofs: proofs, counterexamples and programs for OEIS entries, and a new sequence on Pell powers of consecutive smooth numbers"
+    authors:
+      - "James Campbell Ross Stuart Kerr"
+    id: "https://doi.org/10.5281/zenodo.24834118"
+    type: "other"
+    location: "directory sequence/ (ENTRY.txt, a8.gp); manuscript thresholds.pdf of version v1.2"
+    relationship: "formalizes"
+    note: >-
+      Type: software and data archive with a manuscript, by the author of this repository.
+      It introduces the sequence a(n) = least value of the largest prime factor of k(k+1)
+      over the k of Pell index n (a draft OEIS entry; the number A403127 is allocated and
+      the entry is not published as of 2026-12-05) and gives a computer-assisted proof of
+      a(8) = 97 by a PARI/GP program (sequence/a8.gp). The Lean theorem
+      least_prime_index_eight is that statement, with the finite check done in the Lean
+      kernel instead of by the program. It is proved in Solution.lean and Verify.lean and
+      is not one of the theorems compared by comparator.json.
+  - title: "Quelques théorèmes sur l'équation de Pell x^2 - Dy^2 = ±1 et leurs applications"
+    authors:
+      - "Carl Størmer"
+    id: "https://archive.org/details/skrifterudgivnea1897chri/page/n80"
+    type: "paper"
+    location: "Videnskabsselskabets Skrifter. I. Mathem.-naturvid. Klasse, 1897, No. 2 (Christiania, 1897), 48 pp.; Théorème 2 (p. 10), Théorème 11 (pp. 42-43)"
+    relationship: "background"
+    note: >-
+      Origin of the method. Théorème 2: for a positive nonsquare D, a solution y of
+      x^2 - D y^2 = 1 all of whose prime divisors divide D can only be the least one.
+      Théorème 11, stated for triangular numbers t(t+1)/2: those with all prime divisors
+      in a given set are finitely many and are found among the fundamental solutions of
+      finitely many Pell equations. Størmer's own procedure uses fundamental solutions
+      only; the powers of fundamental solutions, and with them the exponent called Pell
+      index here, belong to Lehmer's procedure (one equation for each squarefree D). Read
+      on 2026-12-05 in the scan linked above.
+
+related_formalizations:
+  - id: "https://github.com/QuantQJ/oeis-proofs/tree/68a3540e7bf787f7332b67f20e4e9f3a7b86cc0a/lean/PellIndex"
+    relationship: "adapts"
+    note: >-
+      Source of the proof, by the same author. The eight modules of PellIndex/ here are
+      Defs, Factorizations, SmoothBound, EvenIndex, Compute, UpperBounds, Index8Data and
+      Index8 of that directory at the commit linked, ported to Lean's module system with
+      no change to statements or proofs (PORTING.md). The files Index7, Index9, Index12,
+      Index16 and Main of that directory, which prove a(7) = 239, a(9) = 181, a(12) = 167
+      and a(16) = 607 from named hypotheses (finite checks done by external programs and,
+      for index 7, facts about a cubic field and an elliptic curve), are not included.
+  - id: "https://github.com/fqlx/CollatzPrimeSupport/blob/2d485e09cb9be45146227d3fd32fb5cf5d40851a/CollatzPrimeSupport/Stormer.lean"
+    relationship: "independent"
+    note: >-
+      Earlier Lean 4 / Mathlib formalization of Størmer's theorem by Alexander Benjamin
+      Worth Burns (2026-07-23): a positive Pell solution whose second coordinate has no
+      prime factor outside the parameter is fundamental. That is the case of smooth_index_le
+      in which the primes are those dividing d; it does not contain Lehmer's bound in terms
+      of the largest prime. Other Lean formalizations of Størmer's theorem are in
+      facebookresearch/atlas-lean (MathlibExt/NumberTheory/Stormer.lean),
+      Cameron-Lyons/formal-math-lab (erdos/387-schinzel/Erdos387.lean) and pull request
+      57009 of lefttosolve2/open-math-agents. No code from them is used here.
+
+status:
+  scope: >-
+    The compared theorem is Lehmer's bound for every Pell equation x^2 - d y^2 = 1. The
+    least prime for Pell index 8 is stated in Challenge.lean and proved in Solution.lean
+    and Verify.lean; it is not in comparator.json, because the sequence it belongs to is
+    not published in the OEIS. Statements.lean and Verify.lean also record that every k >= 1
+    has exactly one Pell index and give pairs of index 7, 9, 12 and 16 with largest prime
+    factors 239, 181, 167 and 607 (upper bounds for the corresponding terms). The exact
+    values for the indices 7, 9, 12 and 16 are not proved here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "PellExponent.smooth_index_le"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (via Claude Code)"]
+      framework: "n/a"
+      tool_setup: "AI coding agent working in a local Lean 4 / Mathlib checkout, directed by the author; the port to Lean's module system and the Challenge/Solution packaging were also done by an AI coding agent"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    A mix of human direction and AI agents. The Lean proof was written by an AI coding
+    agent and compiled locally.
+
+fidelity:
+  divergences: >-
+    smooth_index_le: (P+1)/2 is the division of natural numbers; the hypothesis is about
+    prime natural numbers p dividing the integer second coordinate; n = 0 is allowed (the
+    conclusion is then trivial). Pell index: Challenge.lean defines HasIndex k n by the
+    existence of a squarefree D and a fundamental solution a of x^2 - D y^2 = 1 with
+    (a^n).x = 2k+1, using Mathlib's Pell.Solution₁ and Pell.IsFundamental. The proof
+    modules define the index with the squarefree part of (2k+1)^2 - 1 chosen in advance
+    (PellIndex.pellIndex); Solution.lean proves that the two agree for k >= 1
+    (hasIndex_iff_pellIndex), and Verify.lean proves that every k >= 1 has exactly one
+    index. The second theorem is stated as IsLeast of the set of values of
+    Nat.maxPrimeFac (k * (k + 1)) over k >= 1 of index 8; the source sequence writes
+    a(8) = 97 with a(n) the infimum of that set, which Verify.lean also proves
+    (Statements.AEight). The draft entry describes a(n) as the least prime p such that
+    some pair of consecutive p-smooth numbers has index n; this is the same number, since
+    the largest prime factor of k(k+1) is the least p for which k and k+1 are p-smooth.
+    The finite checks of PellIndex/Index8.lean are done with `decide +kernel` (evaluation
+    in the kernel; no native_decide, no additional axiom).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The Lean statements have not been reviewed by a third party. The sequence of the
+    second theorem is a draft that is not published in the OEIS. Mechanical checks by the
+    author's tools are recorded in verification/: full build, axioms of the theorems,
+    keyword search, check of the port, and comparison of the elaborated Challenge and
+    Solution statements. Comparator was not run locally.
+
+alignment:
+  namespace: "PellExponent"
+  statements:
+    - source: "D. H. Lehmer, On a problem of Størmer (1964), Lemma 5 (p. 61) and the condition n <= M of Theorem 1 (p. 62): exponent bound for smooth second coordinates"
+      lean: "PellExponent.smooth_index_le"
+      module: "Solution"
+      status: "proved"
+      note: "For every d and every solution with x > 1, y > 0; see fidelity.divergences."
+    - source: "QuantQJ/oeis-proofs, sequence/ENTRY.txt and sequence/a8.gp: a(8) = 97"
+      lean: "PellExponent.least_prime_index_eight"
+      module: "Solution"
+      status: "proved"
+      note: "Stated as the least element of the set of values; see fidelity.divergences. Not listed in comparator.json."
+
+acknowledgements: "Mathlib (in particular Mathlib.NumberTheory.Pell and the files on cyclotomic and Chebyshev polynomials); the OEIS and its editors."

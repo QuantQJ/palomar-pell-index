@@ -1,0 +1,25 @@
+✔ [9047/9064] Built PellIndex.Defs (6.8s)
+✔ [9048/9064] Built PellIndex.Factorizations (2.5s)
+✔ [9049/9064] Built PellIndex.SmoothBound (3.0s)
+⚠ [9050/9064] Built Challenge (9.5s)
+warning: Challenge.lean:37:8: declaration uses `sorry`
+warning: Challenge.lean:52:8: declaration uses `sorry`
+✔ [9052/9064] Built Statements (9.5s)
+✔ [9054/9064] Built PellIndex.UpperBounds (2.5s)
+✔ [9055/9064] Built PellIndex.Compute (2.5s)
+✔ [9056/9064] Built PellIndex.EvenIndex (2.4s)
+✔ [9057/9064] Built PellIndex.Index8Data (2.3s)
+✔ [9058/9064] Built PellIndex.Index8 (7.7s)
+✔ [9059/9064] Built PellIndex (1.9s)
+✔ [9061/9064] Built Solution (3.6s)
+ℹ [9063/9064] Built Verify (3.7s)
+info: Verify.lean:85:0: 'Verify.lehmerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:86:0: 'Verify.indexExistsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:87:0: 'Verify.indexEightLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:88:0: 'Verify.aEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:89:0: 'Verify.attainingPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:90:0: 'Verify.solution_lehmerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:91:0: 'Verify.solution_indexEightLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:92:0: 'PellExponent.smooth_index_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:93:0: 'PellExponent.least_prime_index_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9064 jobs).

@@ -1,0 +1,12 @@
+source lean/PellIndex/Defs.lean 331 lines -> PellIndex/Defs.lean | identical after undoing the port: True
+source lean/PellIndex/Factorizations.lean 194 lines -> PellIndex/Factorizations.lean | identical after undoing the port: True
+source lean/PellIndex/SmoothBound.lean 665 lines -> PellIndex/SmoothBound.lean | identical after undoing the port: True
+source lean/PellIndex/EvenIndex.lean 157 lines -> PellIndex/EvenIndex.lean | identical after undoing the port: True
+source lean/PellIndex/Compute.lean 220 lines -> PellIndex/Compute.lean | identical after undoing the port: True
+source lean/PellIndex/UpperBounds.lean 206 lines -> PellIndex/UpperBounds.lean | identical after undoing the port: True
+source lean/PellIndex/Index8Data.lean 291 lines -> PellIndex/Index8Data.lean | identical after undoing the port: True
+source lean/PellIndex/Index8.lean 300 lines -> PellIndex/Index8.lean | identical after undoing the port: True
+ported files that differ from source after undoing the port: []
+.lean files: 15 | without module header: [] | over 10,000 lines: [] | longest: 669 lines
+Challenge.lean: 56 lines, 3067 bytes
+keyword hits outside comments: [('Challenge.lean', 'sorry')]

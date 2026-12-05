@@ -1,0 +1,61 @@
+def PellExponent.HasIndex : (k n : Nat) → Prop :=
+fun (k n : Nat) =>
+  @Exists.{1} Nat fun (D : Nat) =>
+    And (@Squarefree.{0} Nat Nat.instMonoid D)
+      (@Exists.{1} (Pell.Solution₁ (@Nat.cast.{0} Int instNatCastInt D))
+        fun (a : Pell.Solution₁ (@Nat.cast.{0} Int instNatCastInt D)) =>
+        And (@Pell.IsFundamental (@Nat.cast.{0} Int instNatCastInt D) a)
+          (@Eq.{1} Int
+            (@Pell.Solution₁.x (@Nat.cast.{0} Int instNatCastInt D)
+              (@HPow.hPow.{0, 0, 0} (Pell.Solution₁ (@Nat.cast.{0} Int instNatCastInt D)) Nat
+                (Pell.Solution₁ (@Nat.cast.{0} Int instNatCastInt D))
+                (@instHPow.{0, 0} (Pell.Solution₁ (@Nat.cast.{0} Int instNatCastInt D)) Nat
+                  (@NPow.toPow.{0} (Pell.Solution₁ (@Nat.cast.{0} Int instNatCastInt D))
+                    (@Monoid.toNPow.{0} (Pell.Solution₁ (@Nat.cast.{0} Int instNatCastInt D))
+                      (@DivInvMonoid.toMonoid.{0} (Pell.Solution₁ (@Nat.cast.{0} Int instNatCastInt D))
+                        (@Group.toDivInvMonoid.{0} (Pell.Solution₁ (@Nat.cast.{0} Int instNatCastInt D))
+                          (@CommGroup.toGroup.{0} (Pell.Solution₁ (@Nat.cast.{0} Int instNatCastInt D))
+                            (@Pell.Solution₁.instCommGroup (@Nat.cast.{0} Int instNatCastInt D))))))))
+                a n))
+            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+              (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))) (@Nat.cast.{0} Int instNatCastInt k))
+              (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+@PellExponent.smooth_index_le : ∀ {d : Int} (a : Pell.Solution₁ d)
+  (hx :
+    @LT.lt.{0} Int Int.instLTInt (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))) (@Pell.Solution₁.x d a))
+  (hy :
+    @LT.lt.{0} Int Int.instLTInt (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) (@Pell.Solution₁.y d a))
+  (n P : Nat)
+  (hsm :
+    ∀ (p : Nat),
+      Nat.Prime p →
+        @Dvd.dvd.{0} Int Int.instDvd (@Nat.cast.{0} Int instNatCastInt p)
+            (@Pell.Solution₁.y d
+              (@HPow.hPow.{0, 0, 0} (Pell.Solution₁ d) Nat (Pell.Solution₁ d)
+                (@instHPow.{0, 0} (Pell.Solution₁ d) Nat
+                  (@NPow.toPow.{0} (Pell.Solution₁ d)
+                    (@Monoid.toNPow.{0} (Pell.Solution₁ d)
+                      (@DivInvMonoid.toMonoid.{0} (Pell.Solution₁ d)
+                        (@Group.toDivInvMonoid.{0} (Pell.Solution₁ d)
+                          (@CommGroup.toGroup.{0} (Pell.Solution₁ d) (@Pell.Solution₁.instCommGroup d)))))))
+                a n)) →
+          @LE.le.{0} Nat instLENat p P),
+  @LE.le.{0} Nat instLENat n
+    (@Max.max.{0} Nat Nat.instMax (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+      (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) P
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+PellExponent.least_prime_index_eight : @IsLeast.{0} Nat instLENat
+  (@Set.ofPred.{0} Nat fun (p : Nat) =>
+    @Exists.{1} Nat fun (k : Nat) =>
+      And (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) k)
+        (And (PellExponent.HasIndex k (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+          (@Eq.{1} Nat
+            (Nat.maxPrimeFac
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) k
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+            p)))
+  (@OfNat.ofNat.{0} Nat (nat_lit 97) (instOfNatNat (nat_lit 97)))
