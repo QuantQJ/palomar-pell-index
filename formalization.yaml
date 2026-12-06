@@ -99,9 +99,9 @@ related_formalizations:
     note: >-
       Earlier Lean 4 / Mathlib formalization of Størmer's theorem by Alexander Benjamin
       Worth Burns (2026-07-23): a positive Pell solution whose second coordinate has no
-      prime factor outside the parameter is fundamental. That is the case of smooth_index_le
-      in which the primes are those dividing d; it does not contain Lehmer's bound in terms
-      of the largest prime. Other Lean formalizations of Størmer's theorem are in
+      prime factor outside the parameter is fundamental. It is a related result with a
+      different hypothesis on the primes (those dividing d) and a different conclusion
+      (n = 1); smooth_index_le neither implies it nor follows from it. Other Lean formalizations of Størmer's theorem are in
       facebookresearch/atlas-lean (MathlibExt/NumberTheory/Stormer.lean),
       Cameron-Lyons/formal-math-lab (erdos/387-schinzel/Erdos387.lean) and pull request
       57009 of lefttosolve2/open-math-agents. No code from them is used here.
