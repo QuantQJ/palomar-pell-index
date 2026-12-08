@@ -99,6 +99,11 @@ Axioms of both theorems: `propext`, `Classical.choice`, `Quot.sound`. `comparato
 The Lean proof was written by an AI coding agent directed by the author, James Campbell Ross Stuart Kerr, and compiled
 locally. It has not been reviewed by a third party.
 
+## Feedback
+
+- If you know an earlier statement, proof or formalization of a result here, please [open an issue](https://github.com/QuantQJ/palomar-pell-index/issues/new) with the reference.
+- Reports of an error, a gap in a proof, or a statement that does not say what this README claims are welcome the same way.
+
 ## Licence
 
 Apache-2.0 (`LICENSE`).
